@@ -1,4 +1,4 @@
-在很久很久以前（其实也就去年），我先后写过两篇文章，均是在向读者介绍我是如何一步步来封装一个网络请求框架的，可以分别看做是 1.0 和 2.0 版本。而在技术开发世界，开发者追随的技术领域和开发思想也是在不断变化，而当时的文章所介绍的内容在现在看来也是有点跟不上时代了，这也促使我来写此篇文章，即 3.0 版本
+在很久很久以前（其实也就去年），我先后写过两篇文章，均是在向读者介绍我是如何一步步来封装一个网络请求框架的，可以分别看做是 **1.0 和 2.0 版本**。而在技术开发世界，开发者追随的技术领域和开发思想也是在不断变化，而当时的文章所介绍的内容在现在看来也是有点跟不上时代了，这也促使我来写此篇文章，即 3.0 版本
 
 - [一步步封装实现自己的网络请求框架 1.0](https://juejin.im/post/5c56901de51d45016064b0db)
 - [一步步封装实现自己的网络请求框架 2.0](https://juejin.im/post/5cfdb1bee51d4550bf1ae832)
@@ -6,7 +6,7 @@
 
 #### 一、前言
 
-1.0 版本是以 **Java + RxJava + Retrofit + Jetpack** 作为基础组件来构建一个网络请求框架的，而 2.0 版本是以 **Kotlin + RxJava +  Retrofit + Jetpack** 作为基础组件。可以看到，2.0 版本主要的变化点之一是在于开发语言的变化，依赖于 Kotlin 语言的简洁性和强大的语意表达力，使得整个网络请求库更加得短小精悍。而发展到现在，RxJava 的存在感和存在意义在我看来也是已经在逐渐减弱中了，因为此时 Kotlin 协程出现了：[kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines)
+1.0 版本是以 **Java + RxJava + Retrofit + Jetpack** 作为基础组件来构建一个网络请求框架的，而 2.0 版本是以 **Kotlin + RxJava +  Retrofit + Jetpack** 作为基础组件。可以看到，2.0 版本主要的变化点之一是在于开发语言的变化，依赖于 Kotlin 语言的简洁性和强大的语意表达力，使得整个网络请求库更加的短小精悍。而发展到现在，RxJava 的存在感和存在意义在我看来也是已经在逐渐减弱中了，因为此时 Kotlin 协程出现了：[kotlinx.coroutines](https://github.com/Kotlin/kotlinx.coroutines)
 
 协程这个概念已经出现很多年了，但 Kotlin 协程是在这两年才发布了 release 版本，协程的意义不是本篇文章所应该探讨的，但如果你能多去了解协程能给我们带来的开发效益，我相信你是会喜欢上它的
 
@@ -24,21 +24,21 @@
   }
 	
   dependencies {
-      implementation 'com.github.leavesC:ReactiveHttp:0.0.13'
+      implementation 'com.github.leavesC:ReactiveHttp:latest_version'
   }
 ```
 
-ReactiveHttp 目前已经在我公司的项目上稳定运行了半年多了，在使用过程中我也是在逐步优化并使其能够更加适用于外部不同环境的需求，到目前为止我觉得是已经足够稳定了，希望读者能够喜欢
+ReactiveHttp 目前已经在我公司的项目上稳定运行了半年多了，在使用过程中我也是在逐步优化使其能够更加适用于外部不同环境的需求，到目前为止我觉得是已经足够稳定了，希望读者能够喜欢
 
 #### 二、能给你带来什么和不能带来什么
 
 这里先来介绍下 ReactiveHttp 能够给你带来什么
 
 - 更现代化的技术栈。Kotlin + Jetpack + Retrofit 现在应该是大多数 Android 开发者的最基础组件了，Kotlin 协程可能会相对比较少人接触，但我觉得协程也是未来的主流方向，毕竟连 Retrofit 也支持 Kotlin 协程了。本库会更加符合大多数开发者的现实需求
-- 极简的设计理念。ReactiveHttp 目前仅包含十五个 Kotlin 文件，设计上遵循**约定大于配置**的理念，且大多数配置项都可以通过函数复写的形式来进行自定义
+- 极简的设计理念。ReactiveHttp 目前仅包含十五个 Kotlin 文件，设计上遵循**约定大于配置**的理念，大多数配置项都可以通过函数复写的形式来进行自定义
 - 提供了将网络请求事件和 ViewModel、LifecycleOwner 相绑定的入口，从而可以做到在网络请求的过程中自动完成 showLoading、dismissLoading、showToast 等行为，且提供了入口交由外部使用者来自定义各种行为操作。和 ViewModel、LifecycleOwner 相绑定的最大好处之一就是可以避免内存泄露
-- 丰富的回调事件。进行网络请求 Callback 自然是必不可少，ReactiveHttp 提供了丰富的事件回调：**onStart、onSuccess、onSuccessIO、onFail、onCancelled、onFinally** 等，看：[BaseRequestCallback](https://github.com/leavesC/ReactiveHttp/blob/kotlin_coroutines_jetpack/core/src/main/java/github/leavesc/reactivehttp/callback/BaseRequestCallback.kt) ，你只需要按需复写你需要的回调函数即可，但也不要求强制实现
-- 支持两个、三个接口同时并发请求，并在网络请求成功时同时进行数据回调
+- 丰富的事件回调。进行网络请求 Callback 自然是必不可少，ReactiveHttp 提供了丰富的事件回调：**onStart、onSuccess、onSuccessIO、onFail、onCancelled、onFinally** 等，看：[BaseRequestCallback](https://github.com/leavesC/ReactiveHttp/blob/kotlin_coroutines_jetpack/core/src/main/java/github/leavesc/reactivehttp/callback/BaseRequestCallback.kt) ，你只需要按需复写你需要的回调函数即可，但也不要求强制实现
+- 支持两个、三个接口同时并发请求，并在网络请求成功时一起进行数据回调，所以理论上多个接口的总耗时就取决于耗时最长的那个接口，从而缩短用户的等待时间，提升用户体验
 - 低约束力的引用成本。ReactiveHttp 本身不会强制要求外部必须继承于任何 `ViewModel` 或者是 `Activity/Fragment`，外部只要通过实现 `IUIActionEventObserver`、`IViewModelActionEvent` 两个接口即可享受 ReactiveHttp 带来的各个益处。当然，如果你不需要 ReactiveHttp 的各个自动化配置行为的话，也可以不实现任何接口
 
 ReactiveHttp 不能带给你什么
@@ -57,7 +57,7 @@ ReactiveHttp 不能带给你什么
 
 1. 在网络请求成功时能直接拿到目标数据 data，而不包含冗余的外部包装类 HttpResBean
 2. 当拿到目标数据 data 时，因为可能还存在需要将 data 存到本地数据库的这类耗时操作，所以希望既包含主线程执行的 `onSuccess` 回调，也包含 IO 线程执行的 `onSuccessIO` 回调，让我们可以按需选取
-3. 有足够详细的网络请求事件回调，例如：onStart、onSuccess、onSuccessIO、onCancelled、onFail、onFinally 等
+3. 有足够丰富的网络请求事件回调
 4. 在网络请求失败时能自动向用户 Toast 提示失败原因。当然，也可以选择不 Toast 
 5. 在发起网络请求时能够自动显示 Loading 加载框，在网络请求结束时（不管成功与否）都能自动隐藏 Loading。当然，也可以选择完全不显示 Loading。且这个过程要没有内存泄露的隐患
 6. 希望网络请求框架在实现以上功能的同时，还能保持极低的引入成本，即不能对项目原有的 BaseView、BaseActivity 等具有强制的继承关系要求
@@ -399,6 +399,3 @@ class LocalBadException(errorMessage: String, localException: Throwable) : BaseE
 大部分重点以上内容已经阐述完毕，但由于个人文笔以及表达能力问题，有些读者可能还是会看得云里雾里，建议还是将代码 clone 下来实际体验下。ReactiveHttp 的示例代码也包含了一个完整的天气预报功能，通过示例代码可以帮助你更快入门
 
 **感谢阅读**
-
- 
-
