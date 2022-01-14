@@ -23,7 +23,7 @@ allprojects {
 }
 
 dependencies {
-    implementation 'com.github.leavesC:ReactiveHttp:latest_version'
+    implementation 'com.github.leavesCZY:ReactiveHttp:latest_version'
 }
 ```
 
@@ -215,7 +215,7 @@ class SelfRemoteDataSource(iActionEvent: IUIActionEvent?) : RemoteExtendDataSour
 之后，我们就可以依靠 SelfRemoteDataSource 在任意地方发起网络请求了，按需声明 Callback 方法。此外，由于使用到了扩展函数，所以 SelfRemoteDataSource 中可以直接调用 ApiService 中的接口方法，无需特意引用和导包
 
 ```kotlin
-	private val remoteDataSource = SelfRemoteDataSource(null)
+    private val remoteDataSource = SelfRemoteDataSource(null)
 
     val provinceLiveData = MutableLiveData<List<DistrictBean>>()
 
@@ -661,4 +661,4 @@ open class BaseRemoteDataSource(iActionEvent: IUIActionEvent?) : RemoteExtendDat
 
 此外再补充一点，ReactiveHttp 的 GitHub 提交历史现在看是从 2020 年 12 月份开始的，而 1.0 版本的文章是我在 2019 年 2 月份发布的，这是因为我觉得旧代码留有太多冗余资源，导致 clone 太慢，所以代码被我重置了，三个版本分别对应三条分支。1.0 版本和 2.0 版本只保留了当时的最后一次提交，感兴趣的读者可以参照我以前的两篇文章进行查看
 
-点击跳转到 GitHub：[ReactiveHttp](https://github.com/leavesC/ReactiveHttp)
+点击跳转到 GitHub：[ReactiveHttp](https://github.com/leavesCZY/ReactiveHttp)
